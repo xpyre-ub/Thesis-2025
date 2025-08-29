@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Reddit Self-Harm Detector",
+  "version": "1.0",
+  "description": "Highlights Reddit posts that may contain self-harm content",
+  "permissions": ["scripting", "activeTab"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.reddit.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
